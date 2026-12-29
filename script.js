@@ -533,6 +533,7 @@ fetchUniversities(0);
     console.warn("Offline counter mode:", e.message);
   }
 })();
+
 /* ---------- 10. Theme Switcher & Instant Built-in Multi-Language Engine ---------- */
 const savedTheme = localStorage.getItem("ahz_uni_theme") || "dark";
 if (savedTheme !== "dark") document.body.classList.add(`theme-${savedTheme}`);
