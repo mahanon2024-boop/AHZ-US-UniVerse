@@ -1,0 +1,17 @@
+{
+  "name": "AHZ US UniVerse",
+  "short_name": "US UniVerse",
+  "description": "6,000+ US Universities, Admission Chance Calculator, 650-Word Essay Studio & Scholarships.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
