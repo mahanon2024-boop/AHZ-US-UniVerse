@@ -533,9 +533,10 @@ fetchUniversities(0);
     console.warn("Offline counter mode:", e.message);
   }
 })();
-/* ---------- 10. Theme Switcher & Multi-Language Engine ---------- */
+/* ---------- 10. Theme Switcher & Instant Built-in Multi-Language Engine ---------- */
 const savedTheme = localStorage.getItem("ahz_uni_theme") || "dark";
 if (savedTheme !== "dark") document.body.classList.add(`theme-${savedTheme}`);
+
 const themeSel = document.getElementById("themeSwitcher");
 if (themeSel) {
   themeSel.value = savedTheme;
@@ -546,21 +547,85 @@ if (themeSel) {
   };
 }
 
-window.googleTranslateElementInit = function () {
-  new window.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
+const I18N = {
+  en: {
+    heroTitle: "Your Complete Gateway to American Higher Education",
+    heroSub: "Federal data for 6,000+ US colleges, Admission Chance AI, Common App Essay Studio, F-1 Visa Prep & Full-Ride Aid.",
+    tabs: ["🏛️ Universities", "🗺️ Process & Deadlines", "📝 SAT & IELTS", "💰 FAFSA & Scholarships", "🧮 Converter & Chance", "✍️ 650-Word Essay", "🛂 F-1 Visa & $0 Fee", "🔗 Portals", "⭐ Shortlist"],
+    searchBtn: "🔍 Search",
+    intl: "🌍 International",
+    dom: "🇺🇸 US Domestic"
+  },
+  bn: {
+    heroTitle: "আমেরিকান উচ্চশিক্ষার সম্পূর্ণ ডিজিটাল প্ল্যাটফর্ম",
+    heroSub: "৬,০০০+ আমেরিকান বিশ্ববিদ্যালয়ের লাইভ তথ্য, চান্স ক্যালকুলেটর, ৬৫০ শব্দের এসসে স্টুডিও, ভিসা ও স্কলারশিপ গাইড।",
+    tabs: ["🏛️ বিশ্ববিদ্যালয়", "🗺️ ভর্তি প্রক্রিয়া", "📝 SAT ও IELTS", "💰 স্কলারশিপ ও FAFSA", "🧮 স্কোর ও চান্স", "✍️ ৬৫০-শব্দের এসসে", "🛂 F-1 ভিসা ও ফ্রি ফি", "🔗 পোর্টাল", "⭐ শর্টলিস্ট"],
+    searchBtn: "🔍 খুঁজুন",
+    intl: "🌍 ইন্টারন্যাশনাল",
+    dom: "🇺🇸 আমেরিকান (US)"
+  },
+  ru: {
+    heroTitle: "Ваш полный путеводитель по высшему образованию в США",
+    heroSub: "База 6,000+ университетов США, калькулятор шансов, студия эссе Common App, виза F-1 и стипендии.",
+    tabs: ["🏛️ Университеты", "🗺️ Дедлайны и этапы", "📝 SAT и IELTS", "💰 Гранты и FAFSA", "🧮 Конвертер и шансы", "✍️ Эссе 650 слов", "🛂 Виза F-1 и $0 взнос", "🔗 Порталы", "⭐ Избранное"],
+    searchBtn: "🔍 Поиск",
+    intl: "🌍 Иностранный студент",
+    dom: "🇺🇸 Гражданин США"
+  },
+  hi: {
+    heroTitle: "अमेरिकी उच्च शिक्षा का आपका संपूर्ण प्रवेश द्वार",
+    heroSub: "6,000+ अमेरिकी कॉलेजों का लाइव डेटा, एडमिशन चांस कैलकुलेटर, एस्से स्टूडियो, वीज़ा और स्कॉलरशिप गाइड।",
+    tabs: ["🏛️ विश्वविद्यालय", "🗺️ प्रवेश प्रक्रिया", "📝 SAT और IELTS", "💰 स्कॉलरशिप", "🧮 स्कोर और चांस", "✍️ 650-शब्द निबंध", "🛂 F-1 वीज़ा", "🔗 पोर्टल", "⭐ शॉर्टलिस्ट"],
+    searchBtn: "🔍 खोजें",
+    intl: "🌍 अंतर्राष्ट्रीय",
+    dom: "🇺🇸 अमेरिकी छात्र"
+  },
+  es: {
+    heroTitle: "Tu puerta de entrada completa a la educación superior en EE. UU.",
+    heroSub: "Datos de más de 6,000 universidades de EE. UU., calculadora de admisión, estudio de ensayos, visa F-1 y becas.",
+    tabs: ["🏛️ Universidades", "🗺️ Proceso y Fechas", "📝 SAT e IELTS", "💰 Becas y FAFSA", "🧮 Conversor", "✍️ Ensayo 650 palabras", "🛂 Visa F-1", "🔗 Portales", "⭐ Favoritos"],
+    searchBtn: "🔍 Buscar",
+    intl: "🌍 Internacional",
+    dom: "🇺🇸 Nacional EE. UU."
+  },
+  ar: {
+    heroTitle: "بوابتك الشاملة للتعليم العالي في الولايات المتحدة الأمريكية",
+    heroSub: "بيانات أكثر من 6,000 جامعة أمريكية، حاسبة القبول، استوديو المقالات، تأشيرة F-1 والمنح الدراسية.",
+    tabs: ["🏛️ الجامعات", "🗺️ خطوات القبول", "📝 SAT و IELTS", "💰 المنح الدراسية", "🧮 محول الدرجات", "✍️ مقال 650 كلمة", "🛂 تأشيرة F-1", "🔗 البوابات", "⭐ المفضلة"],
+    searchBtn: "🔍 بحث",
+    intl: "🌍 طالب دولي",
+    dom: "🇺🇸 طالب أمريكي"
+  }
 };
 
-const langSel = document.getElementById("langSwitcher");
-if (langSel) {
-  langSel.onchange = (e) => {
-    const lang = e.target.value;
-    const combo = document.querySelector(".goog-te-combo");
-    if (combo) {
-      combo.value = lang;
-      combo.dispatchEvent(new Event("change"));
-    } else {
-      document.cookie = `googtrans=/en/${lang}; path=/`;
-      location.reload();
+function applyLanguage(lang) {
+  const dict = I18N[lang] || I18N.en;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  const h2 = document.querySelector(".hero-text h2");
+  const p = document.querySelector(".hero-text p");
+  if (h2) h2.textContent = dict.heroTitle;
+  if (p) p.textContent = dict.heroSub;
+  if ($("searchUniBtn")) $("searchUniBtn").textContent = dict.searchBtn;
+  if ($("btnIntl")) $("btnIntl").textContent = dict.intl;
+  if ($("btnDom")) $("btnDom").textContent = dict.dom;
+
+  const navBtns = document.querySelectorAll("#mainTabs .nav-btn");
+  navBtns.forEach((btn, i) => {
+    if (i === 8) {
+      btn.innerHTML = `${dict.tabs[8]} (<span id="shortlistCount">${shortlist.length}</span>)`;
+    } else if (dict.tabs[i]) {
+      btn.textContent = dict.tabs[i];
     }
+  });
+}
+
+const langSel = document.getElementById("langSwitcher");
+const savedLang = localStorage.getItem("ahz_uni_lang") || "en";
+if (langSel) {
+  langSel.value = savedLang;
+  if (savedLang !== "en") applyLanguage(savedLang);
+  langSel.onchange = (e) => {
+    localStorage.setItem("ahz_uni_lang", e.target.value);
+    applyLanguage(e.target.value);
   };
 }
