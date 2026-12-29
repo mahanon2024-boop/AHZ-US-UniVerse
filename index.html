@@ -413,6 +413,7 @@
   <div id="google_translate_element" style="display:none"></div>
   <script src="script.js"></script>
   <script>
+     <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
     let pwaPrompt = null;
     window.addEventListener("beforeinstallprompt", (e) => {
