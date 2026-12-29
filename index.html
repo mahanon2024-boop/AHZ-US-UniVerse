@@ -25,7 +25,20 @@
     </div>
 
     <div class="nav-right-actions">
-      <button id="installAppBtn" class="user-pill-btn hidden" type="button">📲 Install App</button>
+      <select id="langSwitcher" class="user-pill-btn" title="Change Language">
+        <option value="en">🇺🇸 English</option>
+        <option value="bn">🇧🇩 বাংলা</option>
+        <option value="ru">🇷🇺 Русский</option>
+        <option value="hi">🇮🇳 हिन्दी</option>
+        <option value="es">🇪🇸 Español</option>
+        <option value="ar">🇸🇦 العربية</option>
+      </select>
+      <select id="themeSwitcher" class="user-pill-btn" title="Change Theme">
+        <option value="dark">🌙 Dark</option>
+        <option value="light">☀️ Light</option>
+        <option value="ocean">🌊 Ocean</option>
+      </select>
+      <button id="installAppBtn" class="user-pill-btn" type="button">📲 Install App</button>
       <button id="studentProfileBtn" class="user-pill-btn" type="button">👤 <span id="navUserName">Guest Student</span></button>
     </div>
 
@@ -397,6 +410,7 @@
     </div>
   </footer>
 
+  <div id="google_translate_element" style="display:none"></div>
   <script src="script.js"></script>
   <script>
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -404,15 +418,21 @@
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       pwaPrompt = e;
-      document.getElementById("installAppBtn")?.classList.remove("hidden");
     });
     document.getElementById("installAppBtn").onclick = async () => {
-      if (!pwaPrompt) return;
-      pwaPrompt.prompt();
-      await pwaPrompt.userChoice;
-      pwaPrompt = null;
-      document.getElementById("installAppBtn").classList.add("hidden");
+      if (pwaPrompt) {
+        pwaPrompt.prompt();
+        await pwaPrompt.userChoice;
+        pwaPrompt = null;
+      } else {
+        alert("📲 Install AHZ US UniVerse as an App:\n\n• Chrome / Edge (PC): Click the Install icon in the top address bar or Menu (⋮) -> Install AHZ US UniVerse.\n• Android (Chrome): Tap Menu (⋮) -> Install App / Add to Home Screen.\n• iPhone (Safari): Tap Share (↑) -> Add to Home Screen.");
+      }
     };
+    (function loadTranslate() {
+      const s = document.createElement("script");
+      s.src = "https://" + "google.com";
+      document.body.appendChild(s);
+    })();
   </script>
 </body>
 </html>
