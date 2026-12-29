@@ -533,3 +533,34 @@ fetchUniversities(0);
     console.warn("Offline counter mode:", e.message);
   }
 })();
+/* ---------- 10. Theme Switcher & Multi-Language Engine ---------- */
+const savedTheme = localStorage.getItem("ahz_uni_theme") || "dark";
+if (savedTheme !== "dark") document.body.classList.add(`theme-${savedTheme}`);
+const themeSel = document.getElementById("themeSwitcher");
+if (themeSel) {
+  themeSel.value = savedTheme;
+  themeSel.onchange = (e) => {
+    document.body.classList.remove("theme-light", "theme-ocean");
+    if (e.target.value !== "dark") document.body.classList.add(`theme-${e.target.value}`);
+    localStorage.setItem("ahz_uni_theme", e.target.value);
+  };
+}
+
+window.googleTranslateElementInit = function () {
+  new window.google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
+};
+
+const langSel = document.getElementById("langSwitcher");
+if (langSel) {
+  langSel.onchange = (e) => {
+    const lang = e.target.value;
+    const combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event("change"));
+    } else {
+      document.cookie = `googtrans=/en/${lang}; path=/`;
+      location.reload();
+    }
+  };
+}
