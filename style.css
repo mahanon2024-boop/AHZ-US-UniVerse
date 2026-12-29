@@ -253,3 +253,29 @@ textarea#essayBox { min-height: 320px; resize: vertical; line-height: 1.7; }
 @media (max-width: 900px) {
   .filter-row, .tracker-layout, .essay-layout { grid-template-columns: 1fr; }
 }
+/* Theme Modes & Clean Translate Bar */
+body.theme-light {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-2: #e2e8f0;
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --muted: #475569;
+}
+body.theme-light .hero-bar,
+body.theme-light .creator-box { background: linear-gradient(135deg, #e0e7ff, #f3e8ff); }
+body.theme-light .uni-title,
+body.theme-light .uni-stat strong,
+body.theme-light .portal-card h3 { color: #0f172a; }
+body.theme-light .navbar { background: rgba(255, 255, 255, 0.92); }
+
+body.theme-ocean {
+  --bg: #04151f;
+  --surface: #0a2536;
+  --surface-2: #12384f;
+  --primary: #0ea5e9;
+  --accent: #06b6d4;
+}
+
+.goog-te-banner-frame, .skiptranslate { display: none !important; }
+body { top: 0 !important; }
